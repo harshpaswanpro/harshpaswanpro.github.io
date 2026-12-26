@@ -1,0 +1,7 @@
+import { build } from 'esbuild'
+import { readFileSync, writeFileSync } from 'fs'
+const { items, groups } = JSON.parse(readFileSync('web/data.json')), KIND = { R: 'Real data', S: 'Simulation', P: 'Public practice data' }
+const r = await build({ entryPoints: ['web/main.js'], bundle: true, minify: true, write: false, format: 'iife', loader: { '.json': 'json' } })
+const js = r.outputFiles[0].text.replace(/<\/script/g, '<\\/script'), font = (n, f) => `@font-face{font-family:${n};font-weight:300 900;font-display:swap;src:url(data:font/woff2;base64,${readFileSync(`web/fonts/${f}.woff2`, 'base64')}) format("woff2")}`
+const cards = items.map((q, i) => `<article class="p" data-i="${i}"><img src="covers/${q.s}.jpg" alt="" loading="lazy" width="640" height="336"><h3><a href="https://harshpaswanpro.github.io/${q.s}/">${q.t}</a></h3><p class="q">${q.q}</p><p>${q.a}</p><div class="m"><span>${KIND[q.d]}</span><a href="https://github.com/harshpaswanpro/${q.s}">Code</a></div></article>`).join('')
+writeFileSync('docs/index.html', readFileSync('web/index.html', 'utf8').replace('/*FONTS*/', () => font('Head', 'head') + font('Body', 'body')).replace('<!--CUT-->', groups.map((g, i) => `<button type="button" data-f="${i}" aria-pressed="false">${g}</button>`).join('')).replace('<!--CARDS-->', () => cards).replaceAll('/*N*/', items.length).replaceAll('/*R*/', items.filter(q => q.d === 'R').length).replace('content="62 small', `content="${items.length} small`).replace('<!--APP-->', () => `<script>${js}</script>`))
