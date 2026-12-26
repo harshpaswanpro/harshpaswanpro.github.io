@@ -1,6 +1,7 @@
 // A seven-sided store room at night. Every flask holds the picture of one project.
 import * as T from 'three'
 import { builder, canvas, tex, S, P, r0, woodC, speck, blotch } from './stage.js'
+import { merge } from './merge.js'
 
 export const D = 5.1, ANG = Math.PI * 2 / 7, WIDE = 2 * D * Math.tan(Math.PI / 7), ROWS = [3.4, 2.12, .84], R = .36
 const V = `attribute vec2 cell;attribute float lit;varying vec3 n,p;varying vec2 c;varying float l;void main(){c=cell;l=lit;vec4 q=modelViewMatrix*instanceMatrix*vec4(position,1.);p=q.xyz;n=normalize(mat3(modelViewMatrix)*mat3(instanceMatrix)*normal);gl_Position=projectionMatrix*q;}`
@@ -49,12 +50,15 @@ export function room(items, groups) {
     const sg = b.sheet(3.3, .44, 1320, 176, 0, 4.83, -(D - .2), 0, q); sg.g.fillStyle = '#0c241d'; sg.g.fillRect(0, 0, 1320, 176); sg.g.strokeStyle = '#d9a955'; sg.g.lineWidth = 5; sg.g.strokeRect(12, 12, 1296, 152); sg.g.fillStyle = '#f2c979'; sg.g.textAlign = 'center'; sg.g.font = '400 96px Head'; sg.g.fillText(groups[w], 660, 92); sg.up(); sg.o.material.emissive = new T.Color('#fff'); sg.o.material.emissiveMap = sg.o.material.map; sg.o.material.emissiveIntensity = .35
     b.box(3.42, .54, .06, wood, 0, 4.83, -(D - .16), q)
     b.pipe([[0, 5.2, -D + .1], [0, 5.35, -D + .5], [0, 5.3, -D + .85]], .018, brass, q, 16); const sh = b.turn([[.03, .1], [.1, .07], [.19, -.05]], S('#0f4b39', { side: T.DoubleSide, metalness: .3, roughness: .3 }), 0, 5.2, -D + .88, q); sh.rotation.x = -.3; b.add(new T.SphereGeometry(.055, 14, 10), new T.MeshBasicMaterial({ color: new T.Color(3.2, 2, .9) }), 0, 5.14, -D + .86, q, false)
-    const L = b.spot('#ffc27a', 30, [0, 5.1, -D + 1.3], [0, 1.2, -D + .25], .95, .9, 0, q, 1.5); L.castShadow = false
   }
   groups.forEach((_, w) => { items.forEach((q, i) => { if (q.g === w) slot(i, w, count[w]++) }) }); id = items.length; const free = count.findIndex(k => k < 9); slot(id, free, count[free])
+  // three lamps give the light, always at the walls in view
+  const lamps = [0, 1, 2].map(() => b.spot('#ffc27a', 30, [0, 5.1, 0], [0, 1.2, 0], .95, .9, 0, g, 1.5)); lamps.forEach(l => l.castShadow = false); let near = -9
+  const light = yaw => { const c = -yaw / ANG, w = Math.round(c); if (w === near) return; near = w; for (let k = 0; k < 3; k++) { const m = w - 1 + k, l = lamps[((m % 3) + 3) % 3], a = m * ANG; l.position.set(Math.sin(a) * (D - 1.3), 5.1, -Math.cos(a) * (D - 1.3)); l.target.position.set(Math.sin(a) * (D - .25), 1.2, -Math.cos(a) * (D - .25)) } }; light(0)
   // a library ladder leaning on one corner
   const ld = new T.Group(); ld.rotation.y = -3.5 * ANG; g.add(ld); const li = new T.Group(); li.position.set(0, 0, -D + .95); li.rotation.x = -.13; ld.add(li); for (const x of [-.24, .24]) b.box(.06, 4.6, .09, wood, x, 2.3, 0, li); for (let i = 0; i < 12; i++) b.bar(.022, .48, wood, 0, .35 + i * .36, 0, 'x', li, 10)
   s.add(new T.HemisphereLight('#7f9fc4', '#3a2412', .95)); b.point('#ffd9a0', 9, 0, 4.4, 0, 0)
   for (const o of [balls, necks, corks, rings, knobs, glow]) o.instanceMatrix.needsUpdate = true
-  return { s, g, balls, spots, lit, setLit: () => body.attributes.lit.needsUpdate = true, glow, necks, corks, next: id }
+  merge(g)
+  return { s, g, balls, spots, lit, setLit: () => body.attributes.lit.needsUpdate = true, glow, necks, corks, next: id, light }
 }
