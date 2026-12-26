@@ -58,7 +58,7 @@ export function room(items, groups) {
   const lamps = [0, 1, 2].map(() => b.spot('#ffc27a', 30, [0, 5.1, 0], [0, 1.2, 0], .95, .9, 0, g, 1.5)); lamps.forEach(l => l.castShadow = false); let near = -9
   const light = yaw => { const c = -yaw / ANG, w = Math.round(c); if (w === near) return; near = w; for (let k = 0; k < 3; k++) { const m = w - 1 + k, l = lamps[((m % 3) + 3) % 3], a = m * ANG; l.position.set(Math.sin(a) * (D - 1.3), 5.1, -Math.cos(a) * (D - 1.3)); l.target.position.set(Math.sin(a) * (D - .25), 1.2, -Math.cos(a) * (D - .25)) } }; light(0)
   // a library ladder leaning on one corner
-  const ld = new T.Group(); ld.rotation.y = -3.5 * ANG; g.add(ld); const li = new T.Group(); li.position.set(0, 0, -D + .95); li.rotation.x = -.13; ld.add(li); for (const x of [-.24, .24]) b.box(.06, 4.6, .09, wood, x, 2.3, 0, li); for (let i = 0; i < 12; i++) b.bar(.022, .48, wood, 0, .35 + i * .36, 0, 'x', li, 10)
+  const ld = new T.Group(); ld.rotation.y = -3.46 * ANG; ld.scale.x = .82; g.add(ld); const li = new T.Group(); li.position.set(0, 0, -D + .95); li.rotation.x = -.13; ld.add(li); for (const x of [-.24, .24]) b.box(.06, 4.6, .09, wood, x, 2.3, 0, li); for (let i = 0; i < 12; i++) b.bar(.022, .48, wood, 0, .35 + i * .36, 0, 'x', li, 10)
   s.add(new T.HemisphereLight('#7f9fc4', '#3a2412', .95)); b.point('#ffd9a0', 9, 0, 4.4, 0, 0)
   for (const o of [balls, necks, corks, rings, knobs, glow]) o.instanceMatrix.needsUpdate = true
   merge(g)
