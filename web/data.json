@@ -571,7 +571,7 @@
    "s": "next-campus-planner",
    "t": "The next campus",
    "q": "Where should a college open next?",
-   "a": "Chennai, Coimbatore, then Vijayawada. They reach 34.9% of students once the map is corrected.",
+   "a": "Chennai, Coimbatore, then Vijayawada. They lift the students within reach from 24.8% to 43.9%.",
    "d": "R",
    "g": 6,
    "k": "#425a52"
@@ -587,7 +587,7 @@
   },
   {
    "s": "thrift-seller-scout",
-   "t": "Thrift seller scout",
+   "t":"Closed on Monday",
    "q": "Six days in Delhi. Which markets?",
    "a": "Check the closing day first. It lifts sign-ups from 5.8 to 8.0 for free.",
    "d": "R",
