@@ -11,14 +11,14 @@ My projects, as small worlds in glass flasks. You stand in a round store room at
 | Shelf | Projects | One to try first |
 |---|---|---|
 | Plants and energy | 9 | [Every bale differs](https://harshpaswanpro.github.io/every-bale-differs/) |
-| Factory floor | 9 | [Stop the spindle](https://harshpaswanpro.github.io/stop-the-spindle/) |
-| Stock and shipping | 9 | [Pump parts on time](https://harshpaswanpro.github.io/pump-parts-on-time/) |
+| Factory floor | 11 | [Stop the spindle](https://harshpaswanpro.github.io/stop-the-spindle/) |
+| Stock and shipping | 11 | [Pump parts on time](https://harshpaswanpro.github.io/pump-parts-on-time/) |
 | Kitchens and riders | 8 | [Ten minute kitchen](https://harshpaswanpro.github.io/ten-minute-kitchen/) |
-| Customers | 9 | [Which desk?](https://harshpaswanpro.github.io/which-desk/) |
+| Customers | 12 | [Which desk?](https://harshpaswanpro.github.io/which-desk/) |
 | Leads and ads | 9 | [Operator](https://harshpaswanpro.github.io/next-call-exchange/) |
-| Cities and money | 9 | [Loan railway](https://harshpaswanpro.github.io/loan-railway/) |
+| Cities and money | 12 | [Loan railway](https://harshpaswanpro.github.io/loan-railway/) |
 
-Every project follows the same idea: one business question, a decision you make yourself, and an answer with a number. 32 of the 62 use real data. The others are simulations or practice data, and each one says so.
+Every project follows the same idea: one business question, a decision you make yourself, and an answer with a number. 32 of the 72 use real data. The others are simulations or practice data, and each one says so.
 
 ## How it is built
 
