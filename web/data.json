@@ -836,6 +836,15 @@
    "d": "S",
    "g": 0,
    "k": "#6b3fd4"
+  },
+  {
+   "s": "eight-rafts-a-week",
+   "t": "Which eight rafts?",
+   "q": "Sixty rafts of seaweed, one harvester, eight cuts a week. Which rafts should it cut?",
+   "a": "Just the oldest eight. Sixty rafts over eight cuts is a 7.5 week round, and the gel peaks at 7.",
+   "d": "S",
+   "g": 0,
+   "k": "#e8a052"
   }
  ]
 }
