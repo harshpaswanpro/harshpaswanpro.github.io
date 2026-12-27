@@ -845,6 +845,15 @@
    "d": "S",
    "g": 0,
    "k": "#e8a052"
+  },
+  {
+   "s": "one-fewer-robot",
+   "t": "How many robots?",
+   "q": "A plant floor needs trolleys moved. How many autonomous robots does it actually take?",
+   "a": "Nine, not eleven. The work needs four; the rest is decided by when the robots charge.",
+   "d": "S",
+   "g": 1,
+   "k": "#4fd2ff"
   }
  ]
 }
