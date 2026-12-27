@@ -18,7 +18,7 @@ My projects, as small worlds in glass flasks. You stand in a round store room at
 | Leads and ads | 9 | [Operator](https://harshpaswanpro.github.io/next-call-exchange/) |
 | Cities and money | 12 | [Loan railway](https://harshpaswanpro.github.io/loan-railway/) |
 
-Every project follows the same idea: one business question, a decision you make yourself, and an answer with a number. 32 of the 79 use real data. The others are simulations or practice data, and each one says so.
+Every project follows the same idea: one business question, a decision you make yourself, and an answer with a number. 32 of the 80 use real data. The others are simulations or practice data, and each one says so.
 
 ## How it is built
 
