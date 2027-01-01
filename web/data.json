@@ -881,6 +881,15 @@
    "d": "S",
    "g": 0,
    "k": "#c2691a"
+  },
+  {
+   "s": "look-again",
+   "t": "Look again?",
+   "q": "A bin of jumbled parts and a camera that gets surer the longer it looks.",
+   "a": "Three looks today, five next month. The cell cannot tell, so let it decide per part.",
+   "d": "S",
+   "g": 0,
+   "k": "#58d9f2"
   }
  ]
 }
