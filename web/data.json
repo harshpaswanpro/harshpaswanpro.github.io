@@ -854,6 +854,15 @@
    "d": "S",
    "g": 1,
    "k": "#4fd2ff"
+  },
+  {
+   "s": "follow-the-sun",
+   "t": "Follow the sun?",
+   "q": "An electrolyser on a solar field, and a buyer who wants the same amount every day.",
+   "a": "Never let the stack go cold. And the same better electrode is worth 40x more on a plant that is short.",
+   "d": "S",
+   "g": 0,
+   "k": "#c2570f"
   }
  ]
 }
