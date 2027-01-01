@@ -872,6 +872,15 @@
    "d": "S",
    "g": 0,
    "k": "#8a3c46"
+  },
+  {
+   "s": "last-van",
+   "t": "The last van",
+   "q": "One fulfilment floor, 14 brands, three courier cut-offs. What do you pick next?",
+   "a": "Chasing the cut-off makes you miss more of them. Batching by aisle keeps the promise with 7 fewer pickers.",
+   "d": "S",
+   "g": 0,
+   "k": "#c2691a"
   }
  ]
 }
