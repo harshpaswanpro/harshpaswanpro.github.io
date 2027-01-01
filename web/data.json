@@ -890,6 +890,15 @@
    "d": "S",
    "g": 0,
    "k": "#58d9f2"
+  },
+  {
+   "s": "one-bad-can",
+   "t": "One bad can",
+   "q": "26 farms, one milk tanker, and one can with an antibiotic residue in it.",
+   "a": "Splitting the tank beats testing every farm, because the strip condemns clean milk too.",
+   "d": "S",
+   "g": 0,
+   "k": "#9a4b22"
   }
  ]
 }
